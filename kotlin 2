@@ -1,0 +1,54 @@
+fun main() {
+    val tarefas = mutableListOf<String>()
+
+    while (true) {
+        println("\n1 - Adicionar tarefa")
+        println("2 - Concluir tarefa")
+        println("3 - Listar tarefas")
+        println("0 - Sair")
+
+        print("Escolha uma opcao: ")
+        val opcao = readLine()
+
+        when (opcao) {
+            "1" -> {
+                print("Digite a tarefa: ")
+                val tarefa = readLine()
+                if (!tarefa.isNullOrBlank()) {
+                    tarefas.add(tarefa)
+                }
+            }
+
+            "2" -> {
+                println("\nTarefas:")
+                tarefas.forEachIndexed { index, tarefa ->
+                    println("$index - $tarefa")
+                }
+
+                print("Digite o numero da tarefa concluida: ")
+                val indice = readLine()?.toIntOrNull()
+
+                if (indice != null && indice in tarefas.indices) {
+                    tarefas.removeAt(indice)
+                    println("Tarefa concluida!")
+                } else {
+                    println("Indice invalido!")
+                }
+            }
+
+            "3" -> {
+                println("\nTarefas pendentes:")
+                tarefas.forEach {
+                    println("- $it")
+                }
+            }
+
+            "0" -> {
+                println("Encerrando...")
+                break
+            }
+
+            else -> println("Opcao invalida!")
+        }
+    }
+}
